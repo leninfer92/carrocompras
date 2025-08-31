@@ -1,0 +1,9 @@
+<IfModule mod_rewrite.c>
+   RewriteEngine On
+   RewriteBase /admin/
+
+   # Redirigir de /admin/vista/fabrica_pilotos.php a /admin/vista/fabrica_pilotos
+   RewriteCond %{REQUEST_FILENAME} !-f
+   RewriteCond %{REQUEST_FILENAME} !-d
+   RewriteRule ^vista/([^/]+)/?$ vista/$1.php [L]
+</IfModule>
